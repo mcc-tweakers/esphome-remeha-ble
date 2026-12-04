@@ -17,7 +17,7 @@ ESPHome-YAML.
   Home-Hub** (meldet sich als `GTW-IOT_...`, z. B. Confida 10). Die Komponente erkennt
   den Weg selbst.
 - Getestet mit einer Remeha Confida 40. Laut Nutzern funktioniert es auch mit einer Remeha
-  Tzerra Ace 39c mit GTW-35-Gateway. Andere Remeha-Geräte mit demselben Protokoll
+  Tzerra Ace 39c mit GTW-35-Gateway und auf einer Remeha Elga Ace (`EHC-07`). Andere Remeha-Geräte mit demselben Protokoll
   (EHC-Regler) sollten ebenfalls funktionieren; berichte deine Erfahrung gern in einem
   Issue.
 - Nutzung auf eigene Gefahr. Dieses Projekt steht in keiner Verbindung zu Remeha.
@@ -220,7 +220,11 @@ der Entität *letztes Schreibergebnis*.
 
 - **Koppeln schlägt fehl / "auth fail":** fast immer ein falscher Passkey. Prüfe
   `remeha_bt_key` und die Anführungszeichen. Im Start-Log steht `passkey ****xx` mit den
-  letzten zwei Ziffern.
+  letzten zwei Ziffern. Der Code im Log sagt mehr: `0x51` ist ein falscher Passkey,
+  `0x56` die 60-s-Sperre.
+- **Koppeln schlägt mit `0x50` fehl (Authentication Requirements):** das Gerät lehnt die
+  Kopplung ab, bevor der Passkey benutzt wird. Stelle sicher, dass kein Telefon mit der
+  Remeha-App verbunden ist, und warte den nächsten Versuch ab.
 - **Nach einem falschen Passkey schlägt es weiter fehl:** das Gerät sperrt neue Versuche
   für 60 s. Die Komponente wartet jedes Mal länger (90 s, 3, 5, 10 min). Etwas Geduld
   statt neu zu starten.

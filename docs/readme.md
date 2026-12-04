@@ -66,6 +66,7 @@ ESP-IDF meldt een koppelfout als `auth fail reason` = **77 (0x4D) + de SMP-reden
 
 | waarde | SMP-reden | meestal |
 |---|---|---|
+| 0x50 | Authentication Requirements | toestel weigert de koppeling vooraf (bv. telefoon-app nog verbonden; issue #6, Elga Ace) |
 | 0x51 | Confirm Value Failed | verkeerde passkey |
 | 0x53 | Encryption Key Size | key-size-mismatch |
 | 0x56 | Repeated Attempts | de 60 s-blokkade (zie 2.1) |

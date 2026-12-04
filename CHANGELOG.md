@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Docs: pairing error 0x50.** The troubleshooting section now explains that 0x50
+  (Authentication Requirements) means the appliance refuses the pairing before the
+  passkey is used, unlike 0x51 (wrong passkey). Seen on an Elga Ace (issue #6).
+- **Docs:** Remeha Elga Ace (`EHC-07`) added to the appliances reported working.
+
 ## v2.2.4 (2026-11-30)
 
 - **Fix: handshake stopped on a GTW-35 gateway.** After authorization the component

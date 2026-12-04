@@ -15,7 +15,7 @@ webpagina, de **configurator**, maakt van je keuze een complete ESPHome-YAML.
   (adverteert als `EHC-...`, bv. Confida 40) en de **GTW-IoT home-hub** (adverteert als
   `GTW-IOT_...`, bv. Confida 10). De component herkent de route zelf.
 - Getest op een Remeha Confida 40. Werkt volgens gebruikers ook op een Remeha Tzerra Ace
-  39c met een GTW-35-gateway. Andere Remeha-toestellen die hetzelfde protocol spreken
+  39c met een GTW-35-gateway en op een Remeha Elga Ace (`EHC-07`). Andere Remeha-toestellen die hetzelfde protocol spreken
   (EHC-regelaar) werken naar verwachting ook; meld je ervaring in een issue.
 - Gebruik op eigen risico. Dit project staat los van Remeha.
 
@@ -214,7 +214,11 @@ schrijfresultaat*.
 
 - **Koppelen mislukt / "auth fail":** bijna altijd een verkeerde passkey. Controleer
   `remeha_bt_key` en de aanhalingstekens. In de opstartlog staat `passkey ****xx` met de
-  laatste twee cijfers.
+  laatste twee cijfers. De code in de log zegt meer: `0x51` is een verkeerde passkey,
+  `0x56` de blokkade van 60 s.
+- **Koppelen mislukt met `0x50` (Authentication Requirements):** het toestel weigert de
+  koppeling al voordat de passkey gebruikt wordt. Zorg dat er geen telefoon met de
+  Remeha-app verbonden is en wacht de volgende poging af.
 - **Na een verkeerde passkey blijft het mislukken:** het toestel blokkeert nieuwe
   pogingen 60 s. De component wacht steeds langer (90 s, 3, 5, 10 min). Even geduld in
   plaats van herstarten.
